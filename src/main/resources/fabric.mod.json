@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "randomizebundle",
+  "version": "${version}",
+  "name": "Randomize Bundle",
+  "description": "Right-click with a bundle in hand to take out a random item instead of the first one. Configurable via Mod Menu.",
+  "authors": [
+    "MrFaza0"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.mrfaza0.randomizebundle.RandomizeBundleClient"
+    ],
+    "modmenu": [
+      "dev.mrfaza0.randomizebundle.ModMenuIntegration"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": "*"
+  },
+  "recommends": {
+    "modmenu": "*"
+  }
+}

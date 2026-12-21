@@ -1,0 +1,11 @@
+{
+  "randomizebundle.title": "Randomize Bundle",
+  "randomizebundle.option.enabled": "Enabled",
+  "randomizebundle.option.enabled.desc": "Turns the mod on or off. When off, bundles behave exactly like in vanilla.",
+  "randomizebundle.option.shift_mode": "Shift mode",
+  "randomizebundle.option.shift_mode.desc": "Always random: a random item both with and without Shift.\nOnly with Shift: random item only while sneaking, vanilla without Shift.\nOnly without Shift: random item only without Shift, vanilla while sneaking (default).",
+  "randomizebundle.mode.always": "Always random",
+  "randomizebundle.mode.only_shift": "Only with Shift",
+  "randomizebundle.mode.only_no_shift": "Only without Shift",
+  "modmenu.descriptionTranslation.randomizebundle": "Right-click with a bundle in hand to take out a random item instead of the first one."
+}
