@@ -39,15 +39,12 @@ public final class BundleRandomizer {
 			return; // empty or a single entry: nothing to randomize
 		}
 
-		int selected = contents.getSelectedItem();
-		if (onlyIfNothingSelected && selected != -1) {
+		// In 26.3 getSelectedItem() returns the selected entry, or null when nothing is selected.
+		if (onlyIfNothingSelected && contents.getSelectedItem() != null) {
 			return;
 		}
 
 		int index = ThreadLocalRandom.current().nextInt(contents.size());
-		if (index == selected) {
-			return; // already selected (toggling again would deselect it)
-		}
 
 		// The select packet refers to a slot of the player's inventory menu.
 		int slotIndex = -1;
@@ -62,7 +59,21 @@ public final class BundleRandomizer {
 			return;
 		}
 
-		BundleItem.toggleSelectedItem(stack, index); // local copy, so the client prediction matches
+		// Selecting an already selected entry deselects it (it is a toggle). We can't read the old
+		// index directly, so toggle locally and look at the result: if nothing is selected now,
+		// the entry was selected before, so toggle once more to end up with it selected.
+		boolean toggledTwice = false;
+		BundleItem.toggleSelectedItem(stack, index);
+		BundleContents after = stack.get(DataComponents.BUNDLE_CONTENTS);
+		if (after != null && after.getSelectedItem() == null) {
+			BundleItem.toggleSelectedItem(stack, index);
+			toggledTwice = true;
+		}
+
+		// The server toggles too, so it has to receive the same number of packets.
 		connection.send(new ServerboundSelectBundleItemPacket(slotIndex, index));
+		if (toggledTwice) {
+			connection.send(new ServerboundSelectBundleItemPacket(slotIndex, index));
+		}
 	}
 }
