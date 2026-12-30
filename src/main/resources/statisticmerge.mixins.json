@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "mrfaza.statisticmerge.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": ["BiomeManagerAccessor", "ClientPacketListenerMixin"],
+	"injectors": { "defaultRequire": 1 }
+}
