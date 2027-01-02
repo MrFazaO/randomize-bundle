@@ -1,0 +1,11 @@
+{
+  "randomizebundle.title": "Randomize Bundle",
+  "randomizebundle.option.enabled": "Включён",
+  "randomizebundle.option.enabled.desc": "Включает или отключает мод. Когда выключен, мешочек работает как в обычной игре.",
+  "randomizebundle.option.shift_mode": "Режим Shift",
+  "randomizebundle.option.shift_mode.desc": "Всегда случайный: случайный предмет и с Shift, и без него.\nТолько с Shift: случайный предмет только на Shift, без Shift — как обычно.\nТолько без Shift: случайный предмет только без Shift, с Shift — как обычно (по умолчанию).",
+  "randomizebundle.mode.always": "Всегда случайный",
+  "randomizebundle.mode.only_shift": "Только с Shift",
+  "randomizebundle.mode.only_no_shift": "Только без Shift",
+  "modmenu.descriptionTranslation.randomizebundle": "ПКМ с мешочком в руке достаёт случайный предмет вместо первого."
+}
